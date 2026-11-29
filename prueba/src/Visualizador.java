@@ -45,6 +45,39 @@ public class Visualizador {
                 res.isEncontrado() ? res.getCamino() : null, mensaje);
     }
 
+    public void mostrarResumen(Resultado res) {
+    int filas = lab.getFilas();
+    int cols = lab.getColumnas();
+    char[][] m = new char[filas][cols];
+    for (int f = 0; f < filas; f++) {
+        for (int c = 0; c < cols; c++) {
+            m[f][c] = lab.getCelda(f, c);
+        }
+    }
+    if (res.isEncontrado()) {
+        for (Vertice v : res.getCamino()) {
+            m[v.getFila()][v.getColumna()] = '*';
+        }
+    }
+    m[lab.getFilaEntrada()][lab.getColEntrada()] = 'E';
+    m[lab.getFilaSalida()][lab.getColSalida()] = 'S';
+
+    System.out.println();
+    System.out.println("=== " + res.getNombre() + " ===");
+    StringBuilder sb = new StringBuilder();
+    for (int f = 0; f < filas; f++) {
+        sb.append(m[f]).append('\n');
+    }
+    System.out.print(sb);
+    if (res.isEncontrado()) {
+        System.out.println("Vertices visitados: " + res.getVisitados().size());
+        System.out.println("Longitud del camino: " + res.getLongitud() + " movimientos");
+    } else {
+        System.out.println("NO existe camino entre la entrada y la salida.");
+        System.out.println("Vertices visitados: " + res.getVisitados().size());
+    }
+}
+
     private void dibujar(String titulo, List<Vertice> orden, int hasta, List<Vertice> camino, String mensaje) {
         int filas = lab.getFilas();
         int cols = lab.getColumnas();
