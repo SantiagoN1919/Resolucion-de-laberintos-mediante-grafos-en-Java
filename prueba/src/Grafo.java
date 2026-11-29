@@ -1,5 +1,7 @@
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Deque;
 import java.util.HashSet;
 import java.util.Hashtable;
 import java.util.LinkedList;
@@ -18,6 +20,7 @@ public class Grafo {
     private final int salida;
 
     private Resultado resultadoBFS;
+    private Resultado resultadoDFS;
 
     public Grafo(Laberinto lab) {
         this.laberinto = lab;
@@ -67,8 +70,10 @@ public class Grafo {
     public Resultado getResultadoBFS() { 
         return resultadoBFS; 
     }
+    public Resultado getResultadoDFS() { 
+        return resultadoDFS; 
+    }
 
-    /** BFS con cola. Devuelve los vertices en el orden en que se retiran de la cola. */
     public List<Vertice> BFS() {
         Hashtable<Integer, Integer> predecesor = new Hashtable<>();
         Set<Integer> descubiertos = new HashSet<>();
@@ -98,6 +103,40 @@ public class Grafo {
 
         List<Vertice> camino = encontrado ? reconstruirCamino(predecesor) : new ArrayList<>();
         resultadoBFS = new Resultado("BFS", visitados, camino, encontrado);
+        return visitados;
+    }
+
+    public List<Vertice> DFS() {
+        Hashtable<Integer, Integer> predecesor = new Hashtable<>();
+        Set<Integer> visitadosSet = new HashSet<>();
+        Deque<Integer> pila = new ArrayDeque<>();
+        List<Vertice> visitados = new ArrayList<>();
+        boolean encontrado = false;
+
+        pila.push(entrada);
+
+        while (!pila.isEmpty()) {
+            int actual = pila.pop();
+            if (!visitadosSet.add(actual)) continue; //ya visitado
+
+            visitados.add(vertices.obtener(actual));
+
+            if (actual == salida) {
+                encontrado = true;
+                break;
+            }
+
+            LinkedList<Arcos> lista = adyacencia.get(actual);
+            for (int i = lista.size() - 1; i >= 0; i--) {
+                int vecino = lista.get(i).getDestino();
+                if (!visitadosSet.contains(vecino)) {
+                    predecesor.put(vecino, actual);
+                    pila.push(vecino);
+                }
+            }
+        }
+        List<Vertice> camino = encontrado ? reconstruirCamino(predecesor) : new ArrayList<>();
+        resultadoDFS = new Resultado("DFS", visitados, camino, encontrado);
         return visitados;
     }
 

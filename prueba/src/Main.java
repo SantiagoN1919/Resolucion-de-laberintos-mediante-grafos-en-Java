@@ -12,7 +12,7 @@ public class Main {
             System.out.println();
             System.out.println("===== MENU =====");
             System.out.println("1. Cargar laberinto");
-            System.out.println("2. Resolver laberinto con DFS" + " (No funcional)");
+            System.out.println("2. Resolver laberinto con DFS");
             System.out.println("3. Resolver laberinto con BFS");
             System.out.println("4. Resolver laberinto con Dijkstra (No funcional)");
             System.out.println("5. Mostrar las tres soluciones" + " (No funcional)");
@@ -46,6 +46,15 @@ public class Main {
                     break;
 
                 case 2:
+                    if (laberinto == null) {
+                        System.out.println("Primero debe cargar un laberinto (opcion 1).");
+                    } else {
+                        long pausaDfs = pedirPausa(sc);
+                        List<Vertice> orden = grafo.DFS();
+                        new Visualizador(laberinto, sc, pausaDfs)
+                                .despliegaLaberinto(orden, grafo.getResultadoDFS());
+                    }
+                    break;
                 case 3: //tarda lo suyo
                     if (laberinto == null) {
                         System.out.println("Primero debe cargar un laberinto (opcion 1).");
