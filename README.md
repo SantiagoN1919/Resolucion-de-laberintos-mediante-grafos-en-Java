@@ -10,9 +10,9 @@ Luis Angel Medrano Ruíz
 | Carga y validación del laberinto | Hecho |
 | Grafo (listas ligadas) y clases requeridas | Hecho |
 | BFS con visualización paso a paso | Hecho |
-| DFS | Pendiente |
-| Dijkstra (`caminoMasCorto`) | Pendiente |
-| Opción 5 (mostrar las tres soluciones) | Pendiente |
+| DFS | Hecho |
+| Dijkstra (`caminoMasCorto`) | Hecho |
+| Opción 5 (mostrar las tres soluciones) | Hecho |
 
 ## Requisitos
 
