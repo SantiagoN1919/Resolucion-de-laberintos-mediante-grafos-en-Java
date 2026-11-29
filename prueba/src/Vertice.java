@@ -24,4 +24,5 @@ public class Vertice {
     @Override
     public String toString() {
         return "V" + id + "(" + fila + "," + columna + ")";
+    }
 }
