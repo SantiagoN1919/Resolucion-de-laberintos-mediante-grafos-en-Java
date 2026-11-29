@@ -6,6 +6,7 @@ import java.util.HashSet;
 import java.util.Hashtable;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.PriorityQueue;
 import java.util.Queue;
 import java.util.Set;
 
@@ -21,6 +22,7 @@ public class Grafo {
 
     private Resultado resultadoBFS;
     private Resultado resultadoDFS;
+    private Resultado resultadoDijkstra;
 
     public Grafo(Laberinto lab) {
         this.laberinto = lab;
@@ -72,6 +74,9 @@ public class Grafo {
     }
     public Resultado getResultadoDFS() { 
         return resultadoDFS; 
+    }
+    public Resultado getResultadoDijkstra() { 
+        return resultadoDijkstra; 
     }
 
     public List<Vertice> BFS() {
@@ -140,6 +145,48 @@ public class Grafo {
         return visitados;
     }
 
+    public List<Vertice> caminoMasCorto() {
+        Hashtable<Integer, Integer> distancia = new Hashtable<>();
+    Hashtable<Integer, Integer> predecesor = new Hashtable<>();
+    Set<Integer> definitivos = new HashSet<>();
+    List<Vertice> visitados = new ArrayList<>();
+    boolean encontrado = false;
+
+    // cada elemento: {distancia, id}
+    PriorityQueue<int[]> cola = new PriorityQueue<>((a, b) -> {
+        if (a[0] != b[0]) return Integer.compare(a[0], b[0]);
+        return Integer.compare(a[1], b[1]);
+    });
+
+    distancia.put(entrada, 0);
+    cola.add(new int[]{0, entrada});
+
+    while (!cola.isEmpty()) {
+        int[] tope = cola.poll();
+        int actual = tope[1];
+        if (!definitivos.add(actual)) continue; 
+
+        visitados.add(vertices.obtener(actual));
+        if (actual == salida) {
+            encontrado = true;
+            break;
+        }
+        for (Arcos a : adyacencia.get(actual)) {
+            int vecino = a.getDestino();
+            if (definitivos.contains(vecino)) continue;
+            int nueva = distancia.get(actual) + a.getCosto();
+            Integer actualVecino = distancia.get(vecino);
+            if (actualVecino == null || nueva < actualVecino) {
+                distancia.put(vecino, nueva);
+                predecesor.put(vecino, actual);
+                cola.add(new int[]{nueva, vecino});
+            }
+        }
+    }
+    List<Vertice> camino = encontrado ? reconstruirCamino(predecesor) : new ArrayList<>();
+    resultadoDijkstra = new Resultado("Dijkstra", visitados, camino, encontrado);
+    return visitados;
+}
     private List<Vertice> reconstruirCamino(Hashtable<Integer, Integer> predecesor) {
         List<Vertice> camino = new ArrayList<>();
         Integer actual = salida;

@@ -14,7 +14,7 @@ public class Main {
             System.out.println("1. Cargar laberinto");
             System.out.println("2. Resolver laberinto con DFS");
             System.out.println("3. Resolver laberinto con BFS");
-            System.out.println("4. Resolver laberinto con Dijkstra (No funcional)");
+            System.out.println("4. Resolver laberinto con Dijkstra");
             System.out.println("5. Mostrar las tres soluciones" + " (No funcional)");
             System.out.println("6. Salir");
             System.out.print("Opcion: ");
@@ -66,6 +66,15 @@ public class Main {
                     }
                     break;
                 case 4:
+                    if (laberinto == null) {
+                        System.out.println("Primero debe cargar un laberinto (opcion 1).");
+                    } else {
+                        long pausaDij = pedirPausa(sc);
+                        List<Vertice> ordenDij = grafo.caminoMasCorto();
+                        new Visualizador(laberinto, sc, pausaDij)
+                                .despliegaLaberinto(ordenDij, grafo.getResultadoDijkstra());
+                    }
+                    break;
                 case 5:
                     if (laberinto == null) {
                         System.out.println("Primero debe cargar un laberinto (opcion 1).");
